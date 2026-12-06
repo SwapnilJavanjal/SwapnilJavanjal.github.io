@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScoutTalent — Turn Potential Into Opportunity</title>
+<meta name="description" content="ScoutTalent connects overlooked athletes in Mexico with U.S. coaches who need their skills. Verified assessments, gap-to-role development plans, recruiter intelligence.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b1220;color:#eef2f7}
+a{color:#ffb347}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #22304d;z-index:9}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:900;font-size:22px}.logo span{color:#ff7a1a}
+.btn{background:#ff7a1a;color:#111;border:0;padding:11px 18px;border-radius:999px;font-weight:800;cursor:pointer}.btn.ghost{background:transparent;color:#fff;border:1px solid #3a4d75}
+.hero{padding:56px 0 36px;background:radial-gradient(800px 400px at 80% -10%,#ff7a1a33,transparent),radial-gradient(700px 400px at 0% 0%,#0ea5a433,transparent)}
+h1{font-size:46px;line-height:1.05;margin:10px 0}h1 em{color:#ff7a1a;font-style:normal}
+.sub{font-size:19px;color:#c3cede;max-width:720px;line-height:1.5}.pill{display:inline-block;background:#16233d;border:1px solid #2b4066;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}.stat{background:#121e35;border:1px solid #24365a;border-radius:14px;padding:14px 18px;min-width:150px}.stat b{font-size:24px;display:block}
+.toggle{display:flex;gap:8px;margin:28px 0 16px}.toggle button{flex:1;padding:14px;border-radius:12px;border:1px solid #2b4066;background:#121e35;color:#fff;font-weight:800;cursor:pointer;font-size:16px}.toggle button.on{background:#ff7a1a;color:#111;border-color:#ff7a1a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#121e35;border:1px solid #24365a;border-radius:16px;padding:18px;cursor:pointer}.card:hover{border-color:#ff7a1a}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff7a1a,#0ea5a4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff}
+.match{float:right;background:#0ea5a422;color:#2dd4bf;border:1px solid #0ea5a4;padding:5px 9px;border-radius:999px;font-weight:800;font-size:13px}
+.bar{height:8px;background:#22304d;border-radius:99px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:#ff7a1a}
+.small{font-size:13px;color:#9fb0c9;line-height:1.5}
+.panel{background:#0f1930;border:1px solid #24365a;border-radius:18px;padding:24px;margin:22px 0}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #2b4066;background:#0b1220;color:#fff}
+label{font-size:13px;font-weight:700;color:#c3cede;display:block;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:34px}}
+.verified{color:#2dd4bf;font-weight:700}
+footer{padding:36px 0 50px;color:#8ea0bd;font-size:14px;border-top:1px solid #22304d;margin-top:40px}
+.hidden{display:none}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">Scout<span>Talent</span></div><div><span class="small">Mexico → USA Pilot • Basketball • Ages 15–18</span> &nbsp; <button class="btn" onclick="scrollToId('demo')">Live Demo</button></div></div></header>
+<section class="hero"><div class="wrap">
+<span class="pill">PRODUCT DEMO — TEAM 10 • CORNELL EMBA • DEC 2026</span>
+<h1>Turn potential into <em>opportunity.</em></h1>
+<p class="sub">The player a coach needs may be the one they never see. ScoutTalent connects overlooked athletes in Mexico with U.S. coaches — not just with highlights, but with <b>verified progress toward the exact role a coach needs to fill.</b></p>
+<div class="stats">
+<div class="stat"><b>100</b><span class="small">Pilot athletes<br>Mexico, ages 15–18</span></div>
+<div class="stat"><b>12</b><span class="small">U.S. programs<br>with open roster spots</span></div>
+<div class="stat"><b>Free</b><span class="small">For athletes<br>Upload footage, get a plan</span></div>
+<div class="stat"><b>Verified</b><span class="small">Every milestone<br>checked by a local assessor</span></div>
+</div>
+<button class="btn" onclick="setView('coach')">I'm a Coach — Find a Player</button>
+<button class="btn ghost" onclick="setView('athlete')">I'm an Athlete — See My Plan</button>
+</div></section>
+<div class="wrap" id="demo">
+<div class="toggle"><button id="t-coach" class="on" onclick="setView('coach')">Coach / Recruiter View</button><button id="t-athlete" onclick="setView('athlete')">Athlete View — My Gap &amp; Plan</button></div>
+<div id="view-coach">
+<div class="panel"><h2 style="margin-top:0">1. Post an open roster spot</h2>
+<div class="cols">
+<div><label>Position needed</label><select id="f-pos" onchange="render()"><option value="">Any position</option><option>Point Guard</option><option>Shooting Guard</option><option>Forward</option><option>Center</option></select></div>
+<div><label>Max age</label><select id="f-age" onchange="render()"><option value="18">18</option><option value="17">17</option><option value="16">16</option></select></div>
+<div><label>Minimum match</label><select id="f-match" onchange="render()"><option value="0">Show all</option><option value="80">80%+</option><option value="90">90%+</option></select></div>
+</div>
+<p class="small" style="margin-top:14px">Demo roster spot: <b style="color:#fff">U.S. program needs a Point Guard for next season</b> — ball-handling ≥ benchmark, 3-pt shooting developing, court vision verified in game footage.</p>
+</div>
+<h2>2. Matched, verified prospects</h2>
+<div class="grid" id="grid"></div>
+<div id="detail"></div>
+</div>
+<div id="view-athlete" class="hidden">
+<div class="panel"><h2 style="margin-top:0">Hola, Diego — Guadalajara, 17 • Point Guard</h2>
+<p class="sub" style="font-size:16px">Your target role: <b style="color:#fff">U.S. program Point Guard</b>. Here's the gap between where you are and that role — and your free, personalized plan to close it.</p>
+<div id="gap"></div>
+<h3>Your next milestones</h3>
+<p>✅ <span class="verified">Verified</span> — Ball-handling assessment, 82/100 <span class="small">— checked by Coach R. Alvarez, Guadalajara, Nov 18</span></p>
+<p>✅ <span class="verified">Verified</span> — Full-game footage uploaded (2 games)</p>
+<p>⬜ 3-point shooting: hit 34% in the standardized test <span class="small">— scheduled Dec 20, local court, Assessor Alvarez</span></p>
+<p>⬜ Court vision drill series — Weeks 5–8 of your plan</p>
+<p>⬜ English / academic readiness check — January</p>
+<p class="small">Every verified milestone raises your Match % in coach searches. Coaches don't just see a highlight — they see who verified it, and how you've progressed over time.</p>
+<button class="btn">Upload Game Footage — Free</button>
+</div></div>
+<div class="panel"><h2 style="margin-top:0">How ScoutTalent is different</h2>
+<div class="cols">
+<div><b>Athlete intelligence</b><p class="small">See the gap to a target role. Follow a free plan with measurable milestones.</p></div>
+<div><b>Shared intelligence engine</b><p class="small">Assessments compared to the coach's own benchmarks. Gap tracked over time, verifier recorded.</p></div>
+<div><b>Recruiter intelligence</b><p class="small">Compare qualified and emerging prospects on the same criteria. Invite based on verified progress.</p></div>
+</div><p class="small">Hudl shows video. SportsRecruits shows profiles. Ballogy tests one skill. <b style="color:#fff">Only ScoutTalent connects a coach's recruiting criteria to an athlete's training plan.</b></p></div>
+</div>
+<footer><div class="wrap">ScoutTalent — Prototype for Cornell EMBA New Ventures Management, Team 10 (Dec 2026). Pilot: Basketball, Mexico + USA. Athlete profiles are illustrative demo data. Advisors: Tamara Tatham (Olympian / Canada Basketball) • Omar Quintero* (Head Coach, Mexico National Team — target advisor).<br><br>“ScoutTalent will be out in the field, not just sitting behind a desk.”</div></footer>
+<script>
+const athletes=[
+{n:"Diego Hernández",init:"DH",city:"Guadalajara",age:17,pos:"Point Guard",ht:"6'1\"",match:92,skills:{Ballhandling:82,Shooting:68,Vision:88,Defense:74},ver:"Coach R. Alvarez"},
+{n:"Mateo Ruiz",init:"MR",city:"Mexico City",age:16,pos:"Point Guard",ht:"5'11\"",match:86,skills:{Ballhandling:79,Shooting:74,Vision:81,Defense:70},ver:"Assessor L. Torres"},
+{n:"Santiago León",init:"LS",city:"Monterrey",age:18,pos:"Shooting Guard",ht:"6'3\"",match:89,skills:{Ballhandling:71,Shooting:91,Vision:76,Defense:78},ver:"Coach M. Vega"},
+{n:"Emiliano Cruz",init:"EC",city:"Puebla",age:17,pos:"Forward",ht:"6'5\"",match:84,skills:{Ballhandling:66,Shooting:72,Vision:70,Defense:85},ver:"Assessor L. Torres"},
+{n:"Andrés Molina",init:"AM",city:"Tijuana",age:16,pos:"Center",ht:"6'8\"",match:81,skills:{Ballhandling:55,Shooting:60,Vision:64,Defense:90},ver:"Coach R. Alvarez"},
+{n:"Valeria Ortiz",init:"VO",city:"Querétaro",age:17,pos:"Shooting Guard",ht:"5'9\"",match:88,skills:{Ballhandling:84,Shooting:87,Vision:80,Defense:76},ver:"Coach M. Vega"},
+];
+const target={Ballhandling:85,Shooting:80,Vision:85,Defense:75};
+function setView(v){document.getElementById('view-coach').classList.toggle('hidden',v!='coach');document.getElementById('view-athlete').classList.toggle('hidden',v!='athlete');document.getElementById('t-coach').classList.toggle('on',v=='coach');document.getElementById('t-athlete').classList.toggle('on',v=='athlete');scrollToId('demo')}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function bars(skills){return Object.keys(skills).map(k=>`<div class="small" style="color:#fff">${k} — ${skills[k]} <span style="color:#9fb0c9">/ target ${target[k]||80}</span></div><div class="bar"><i style="width:${skills[k]}%"></i></div>`).join('')}
+function render(){const pos=document.getElementById('f-pos').value,age=+document.getElementById('f-age').value,m=+document.getElementById('f-match').value;const list=athletes.filter(a=>(!pos||a.pos==pos)&&a.age<=age&&a.match>=m);document.getElementById('grid').innerHTML=list.length?list.map(a=>`<div class="card" onclick="show(${athletes.indexOf(a)})"><span class="match">${a.match}% match</span><div class="avatar">${a.init}</div><h3 style="margin:10px 0 4px">${a.n}</h3><div class="small">${a.pos} • ${a.ht} • Age ${a.age}<br>${a.city}, Mexico<br><span class="verified">✓ Verified</span> by ${a.ver}</div></div>`).join(''):'<p class="small">No athletes match those filters yet.</p>'}
+function show(i){const a=athletes[i];document.getElementById('detail').innerHTML=`<div class="panel"><span class="match">${a.match}% match</span><h2 style="margin-top:0">${a.n} — ${a.pos}, ${a.city}</h2><p class="small">Age ${a.age} • ${a.ht} • <span class="verified">✓ Assessments verified by ${a.ver}</span> • Game footage: 3 full games</p><h3>Gap to your roster role</h3>${bars(a.skills)}<button class="btn" onclick="alert('Demo: In the pilot, this sends a shortlist + verified scouting report ($399) and invites the athlete to a showcase.')">Shortlist &amp; Request Scouting Report — $399</button></div>`;scrollToId('detail')}
+document.getElementById('gap').innerHTML=bars(athletes[0].skills);
+render();
+</script></body></html>
